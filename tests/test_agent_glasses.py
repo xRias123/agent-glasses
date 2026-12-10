@@ -116,6 +116,50 @@ def main() -> None:
         assert bad_clean.returncode != 0
         print("[PASS] clean + safety check")
 
+        # 6. Optional Blender adapter smoke test (runs if Blender is installed)
+        blender_exe = None
+        try:
+            blender_exe = ag.find_blender()
+        except SystemExit:
+            pass
+        if blender_exe:
+            blend_file = tmp_dir / "cube_anim.blend"
+            make_blend = [
+                blender_exe,
+                "-b",
+                "--factory-startup",
+                "--python-exit-code",
+                "1",
+                "--python-expr",
+                (
+                    "import bpy; s=bpy.context.scene; s.render.resolution_x=640; s.render.resolution_y=360; "
+                    "s.frame_start=1; s.frame_end=10; c=bpy.data.objects['Cube']; "
+                    "c.rotation_euler=(0,0,0); c.keyframe_insert('rotation_euler', frame=1); "
+                    "c.rotation_euler=(0,0,1.57); c.keyframe_insert('rotation_euler', frame=10); "
+                    f"bpy.ops.wm.save_as_mainfile(filepath=r'{blend_file}')"
+                ),
+            ]
+            bres = subprocess.run(make_blend, capture_output=True, text=True)
+            assert bres.returncode == 0 and blend_file.is_file(), f"Failed creating test .blend: {bres.stderr}"
+            out_bl = tmp_dir / "out_blender"
+            res = run_cli(
+                "blender",
+                str(blend_file),
+                "--frame-start",
+                "1",
+                "--frame-end",
+                "10",
+                "--engine",
+                "workbench",
+                "--res-scale",
+                "50",
+                "--out",
+                str(out_bl),
+            )
+            mbl = json.loads(res.stdout)
+            assert mbl["source_type"] == "blender" and len(mbl["frames"]) == 10 and len(mbl["sheets"]) == 1
+            print(f"[PASS] Blender adapter ({Path(blender_exe).name}) -> 10-frame Workbench contact sheet")
+
         # Save one sample sheet + frame into scratch for visual QA if requested
         if "--save-sample" in sys.argv:
             idx = sys.argv.index("--save-sample")

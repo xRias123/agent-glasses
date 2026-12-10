@@ -52,6 +52,16 @@ python scripts/agent_glasses.py clean
 - **Optional (`blender`):** Blender 4.x / 5.x.
 - **Optional (`web`):** `pip install playwright && python -m playwright install chromium`.
 
+## Verification & Tests
+
+Run the self-contained end-to-end test suite (uses synthetic FFmpeg media; automatically runs the Blender adapter test if Blender is installed):
+
+```bash
+python tests/test_agent_glasses.py
+```
+
+Latest verified results (**8/8 passed**, including `9:16` 30 FPS, `16:9` 60 FPS, auto-pagination, image sequence, `zoom`, `clean`, and Blender 5.3 Workbench): see [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
 ## License
 
 MIT
