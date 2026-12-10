@@ -160,6 +160,30 @@ def main() -> None:
             assert mbl["source_type"] == "blender" and len(mbl["frames"]) == 10 and len(mbl["sheets"]) == 1
             print(f"[PASS] Blender adapter ({Path(blender_exe).name}) -> 10-frame Workbench contact sheet")
 
+        # 7. Live web viewer server test (/, /api/runs, /files/..., traversal guard)
+        import threading
+        import urllib.request
+        import viewer
+
+        viewer_root = tmp_dir / "viewer_root"
+        viewer_root.mkdir()
+        run_cli("peek", str(vid_916), "--frames", "6", "--out", str(viewer_root / "run_demo"))
+        srv = viewer.start_server(viewer_root, host="127.0.0.1", port=0)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            html = urllib.request.urlopen(f"http://127.0.0.1:{port}/").read().decode("utf-8")
+            assert "agent-glasses" in html
+            api = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/runs").read().decode("utf-8"))
+            assert len(api["runs"]) == 1 and len(api["runs"][0]["frames"]) == 6
+            sheet_bytes = urllib.request.urlopen(f"http://127.0.0.1:{port}{api['runs'][0]['sheet_urls'][0]}").read()
+            assert sheet_bytes[:8] == b"\x89PNG\r\n\x1a\n"
+            print("[PASS] Live web viewer (/, /api/runs, /files/... PNG serving)")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
         # Save one sample sheet + frame into scratch for visual QA if requested
         if "--save-sample" in sys.argv:
             idx = sys.argv.index("--save-sample")

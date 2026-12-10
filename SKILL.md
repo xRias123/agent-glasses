@@ -71,7 +71,13 @@ Captures a URL or local `.html` file via Playwright Chromium (`pip install playw
 python scripts/agent_glasses.py web http://localhost:3000 --duration 1.5 --fps 20 --viewport 1080x1920
 ```
 
-### 5. Cleanup (`clean`)
+### 5. Live Human Inspector (`view`)
+Open a local browser dashboard (`http://127.0.0.1:8765`, auto-refreshes every 2s) so the user can watch every contact sheet and full-res frame the agent inspects in real time:
+```bash
+python scripts/agent_glasses.py view
+```
+
+### 6. Cleanup (`clean`)
 ```bash
 python scripts/agent_glasses.py clean
 ```

@@ -729,6 +729,16 @@ def cmd_clean(args: argparse.Namespace) -> None:
         print(json.dumps({"cleaned": str(target), "removed": False}))
 
 
+def cmd_view(args: argparse.Namespace) -> None:
+    script_dir = str(Path(__file__).resolve().parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    import viewer
+
+    base_dir = Path(args.dir).resolve() if args.dir else (Path.cwd() / DEFAULT_OUT_DIRNAME).resolve()
+    viewer.serve_forever(base_dir, host=args.host, port=args.port, open_browser=not args.no_open)
+
+
 def add_sheet_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--max-tiles", type=int, default=30, help="Max tiles per contact sheet (default: 30)")
     p.add_argument("--cols", type=int, default=None, help="Override grid columns")
@@ -792,6 +802,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_clean = sub.add_parser("clean", help="Remove temporary _agent_glasses output directory")
     p_clean.add_argument("path", nargs="?", default=None, help="Path to _agent_glasses directory (default: ./_agent_glasses)")
     p_clean.set_defaults(func=cmd_clean)
+
+    p_view = sub.add_parser("view", help="Open local live web viewer to watch what the AI agent is inspecting")
+    p_view.add_argument("--dir", default=None, help="Directory to watch (default: ./_agent_glasses)")
+    p_view.add_argument("--port", type=int, default=8765, help="Local port (default: 8765)")
+    p_view.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    p_view.add_argument("--no-open", action="store_true", help="Do not auto-open browser tab")
+    p_view.set_defaults(func=cmd_view)
 
     return parser
 

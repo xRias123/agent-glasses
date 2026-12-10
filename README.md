@@ -14,7 +14,7 @@ Inspect 30/60 FPS animations, Reels, 3D cutscenes, and web transitions in **one 
   <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9+" />
   <img src="https://img.shields.io/badge/pip%20dependencies-zero-10B981?style=flat-square" alt="Zero Pip Dependencies" />
   <img src="https://img.shields.io/badge/engine-FFmpeg%20%2B%20ffprobe-007808?style=flat-square" alt="FFmpeg Powered" />
-  <a href="docs/TEST_REPORT.md"><img src="https://img.shields.io/badge/tests-8%2F8%20passing-10B981?style=flat-square" alt="8/8 tests passing" /></a>
+  <a href="docs/TEST_REPORT.md"><img src="https://img.shields.io/badge/tests-9%2F9%20passing-10B981?style=flat-square" alt="9/9 tests passing" /></a>
   <img src="https://img.shields.io/badge/Agent%20Skills-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor-F59E0B?style=flat-square" alt="Agent Skills Compatible" />
 </p>
 
@@ -162,7 +162,15 @@ Captures any URL or local `.html` animation via optional Playwright Chromium (`p
 python scripts/agent_glasses.py web http://localhost:3000 --duration 1.5 --fps 20 --viewport 1080x1920
 ```
 
-### 5. Safe Cleanup (`clean`)
+### 5. Live Human Web Viewer (`view`)
+Watch what the AI agent is inspecting from outside the chat in real time! Opens a local dark-mode dashboard (`http://127.0.0.1:8765`, zero dependencies, auto-refreshes every 2s) with a live run feed, contact sheet view, interactive frame grid, and full-res lightbox (`← / →` frame stepping):
+```bash
+python scripts/agent_glasses.py view
+# Custom directory or port:
+python scripts/agent_glasses.py view --dir ./_agent_glasses --port 8765
+```
+
+### 6. Safe Cleanup (`clean`)
 ```bash
 # Deletes ./_agent_glasses/ safely (refuses arbitrary non-_agent_glasses paths)
 python scripts/agent_glasses.py clean
@@ -178,7 +186,7 @@ Run the self-contained end-to-end test suite (generates synthetic FFmpeg media; 
 python tests/test_agent_glasses.py
 ```
 
-Latest verified run on **Windows 11 x64 / Python 3.14.0 / FFmpeg 9.1 / Blender 5.3.1** (**8/8 PASSED** — full log in [docs/TEST_REPORT.md](docs/TEST_REPORT.md)):
+Latest verified run on **Windows 11 x64 / Python 3.14.0 / FFmpeg 9.1 / Blender 5.3.1** (**9/9 PASSED** — full log in [docs/TEST_REPORT.md](docs/TEST_REPORT.md)):
 
 | # | Test Case | Verified Behavior | Status |
 | :-: | :--- | :--- | :-: |
@@ -190,6 +198,7 @@ Latest verified run on **Windows 11 x64 / Python 3.14.0 / FFmpeg 9.1 / Blender 5
 | 6 | Single-frame `zoom --at 0.75` | Exact full-res `1080×1920` PNG extraction at arbitrary timestamp | ✅ PASS |
 | 7 | `clean` + safety guardrail | Deletes `_agent_glasses/`; refuses non-`_agent_glasses` paths | ✅ PASS |
 | 8 | Blender `.blend` adapter | 10-frame animated cube → headless Workbench render → contact sheet | ✅ PASS |
+| 9 | Live web viewer (`view`) | Local HTTP server `/`, `/api/runs`, and `/files/...` PNG serving | ✅ PASS |
 
 ---
 

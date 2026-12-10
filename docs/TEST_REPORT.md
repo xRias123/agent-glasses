@@ -3,7 +3,7 @@
 - **Date:** 2026-12-10
 - **Environment:** Windows 11 x64, Python `3.14.0`, FFmpeg `9.1-full_build`, Blender `5.3.1`
 - **Command:** `python tests/test_agent_glasses.py`
-- **Result:** **8 / 8 PASSED** (exit code `0`)
+- **Result:** **9 / 9 PASSED** (exit code `0`)
 
 ## Automated Test Matrix
 
@@ -17,6 +17,7 @@
 | 6 | Single-frame `zoom --at 0.75` | Extracted exact full-resolution `1080×1920` PNG frame at arbitrary timestamp | PASS |
 | 7 | `clean` + safety guardrail | Removed `_agent_glasses/` cleanly; refused to delete non-`_agent_glasses` directories | PASS |
 | 8 | Blender `.blend` adapter (`blender.exe`) | Generated 10-frame animated cube `.blend`, rendered headless Workbench frames, stitched labeled contact sheet | PASS |
+| 9 | Live web viewer (`view`) | Verified HTTP `/`, `/api/runs` JSON manifest feed, and `/files/...` PNG image serving | PASS |
 
 ## Visual QA Verification
 
