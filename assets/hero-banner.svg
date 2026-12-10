@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="360" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="16" fill="url(#grid)"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Left: Glasses + Contact Sheet Icon -->
+  <g transform="translate(88, 92)">
+    <!-- Left lens (10x3 micro contact sheet) -->
+    <rect x="0" y="28" width="144" height="100" rx="18" fill="#0B1220" stroke="#38BDF8" stroke-width="3.5"/>
+    <!-- Mini grid inside left lens -->
+    <g fill="#1E293B" stroke="#38BDF8" stroke-width="0.8" opacity="0.9">
+      <rect x="14" y="42" width="20" height="20" rx="3"/>
+      <rect x="38" y="42" width="20" height="20" rx="3"/>
+      <rect x="62" y="42" width="20" height="20" rx="3"/>
+      <rect x="86" y="42" width="20" height="20" rx="3"/>
+      <rect x="110" y="42" width="20" height="20" rx="3"/>
+      <rect x="14" y="68" width="20" height="20" rx="3"/>
+      <rect x="38" y="68" width="20" height="20" rx="3"/>
+      <rect x="62" y="68" width="20" height="20" rx="3" fill="#0EA5E9" stroke="#34D399" stroke-width="1.6"/>
+      <rect x="86" y="68" width="20" height="20" rx="3"/>
+      <rect x="110" y="68" width="20" height="20" rx="3"/>
+      <rect x="14" y="94" width="20" height="20" rx="3"/>
+      <rect x="38" y="94" width="20" height="20" rx="3"/>
+      <rect x="62" y="94" width="20" height="20" rx="3"/>
+      <rect x="86" y="94" width="20" height="20" rx="3"/>
+      <rect x="110" y="94" width="20" height="20" rx="3"/>
+    </g>
+
+    <!-- Bridge -->
+    <path d="M 144 68 Q 168 50 192 68" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Right lens (Full-Res Zoom Reticle) -->
+    <rect x="192" y="28" width="144" height="100" rx="18" fill="#0B1220" stroke="#34D399" stroke-width="3.5"/>
+    <rect x="208" y="42" width="112" height="72" rx="8" fill="#0F1F2E" stroke="#34D399" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <circle cx="264" cy="78" r="20" fill="none" stroke="#34D399" stroke-width="2"/>
+    <line x1="264" y1="50" x2="264" y2="106" stroke="#34D399" stroke-width="1.2" opacity="0.6"/>
+    <line x1="236" y1="78" x2="292" y2="78" stroke="#34D399" stroke-width="1.2" opacity="0.6"/>
+    <rect x="214" y="48" width="54" height="16" rx="3" fill="#000000" opacity="0.8"/>
+    <text x="220" y="60" font-family="Consolas, Menlo, monospace" font-size="10" fill="#34D399" font-weight="bold">#14 0.93s</text>
+
+    <!-- Caption under glasses -->
+    <text x="168" y="156" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#94A3B8">1-SHOT 30/60 FPS SHEET  +  FULL-RES ZOOM</text>
+  </g>
+
+  <!-- Right: Title & Pills -->
+  <g transform="translate(480, 96)">
+    <text x="0" y="48" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="62" font-weight="800" fill="#F8FAFC" letter-spacing="-1.5">agent-glasses</text>
+    <text x="2" y="88" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" fill="#CBD5E1">Give your AI agent glasses for motion — zero blind screenshots.</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 118)" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold">
+      <rect x="0" y="0" width="150" height="34" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="75" y="22" text-anchor="middle" fill="#38BDF8">30 / 60 FPS PEEK</text>
+
+      <rect x="164" y="0" width="166" height="34" rx="8" fill="#1E293B" stroke="#818CF8" stroke-width="1.2"/>
+      <text x="247" y="22" text-anchor="middle" fill="#A5B4FC">AUTO 10x3 / 6x5</text>
+
+      <rect x="344" y="0" width="166" height="34" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.2"/>
+      <text x="427" y="22" text-anchor="middle" fill="#34D399">INSTANT #N ZOOM</text>
+
+      <rect x="524" y="0" width="176" height="34" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+      <text x="612" y="22" text-anchor="middle" fill="#FBBF24">ZERO PIP DEPS</text>
+    </g>
+
+    <text x="2" y="186" font-family="Consolas, Menlo, monospace" font-size="13" fill="#64748B">Video / GIF  •  PNG Sequences  •  Blender .blend  •  Live Web / HTML</text>
+  </g>
+</svg>

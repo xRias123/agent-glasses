@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="370" rx="14" fill="url(#bg2)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Left Card: BEFORE -->
+  <g transform="translate(28, 28)">
+    <rect width="548" height="314" rx="12" fill="#18121A" stroke="#EF4444" stroke-width="1.5" opacity="0.95"/>
+    <rect x="18" y="18" width="108" height="26" rx="6" fill="#7F1D1D"/>
+    <text x="72" y="36" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#FCA5A5">BEFORE</text>
+    <text x="140" y="36" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Blind Single-Screenshot Loop</text>
+
+    <g transform="translate(24, 68)" font-family="Consolas, monospace" font-size="13" fill="#E2E8F0">
+      <rect x="0" y="0" width="500" height="40" rx="8" fill="#1F1622" stroke="#991B1B"/>
+      <text x="16" y="25" fill="#FCA5A5">1. Screenshot last frame only  →  misses animation</text>
+
+      <rect x="0" y="54" width="500" height="40" rx="8" fill="#1F1622" stroke="#991B1B"/>
+      <text x="16" y="79" fill="#FCA5A5">2. Guess random timestamp  →  take another shot</text>
+
+      <rect x="0" y="108" width="500" height="40" rx="8" fill="#1F1622" stroke="#991B1B"/>
+      <text x="16" y="133" fill="#FCA5A5">3. Repeat 8–15x  →  burns turns &amp; context tokens</text>
+    </g>
+
+    <text x="24" y="256" font-family="Segoe UI, Inter, sans-serif" font-size="13" fill="#94A3B8">Result:</text>
+    <text x="24" y="280" font-family="Consolas, monospace" font-size="13" fill="#F87171" font-weight="bold">✗ Misses clipping, subtitle overlap, transition pops</text>
+  </g>
+
+  <!-- Arrow -->
+  <g transform="translate(588, 165)">
+    <line x1="0" y1="20" x2="24" y2="20" stroke="#38BDF8" stroke-width="3"/>
+    <polygon points="24,12 38,20 24,28" fill="#38BDF8"/>
+  </g>
+
+  <!-- Right Card: AFTER -->
+  <g transform="translate(624, 28)">
+    <rect width="548" height="314" rx="12" fill="#0D1926" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="18" y="18" width="150" height="26" rx="6" fill="#064E3B"/>
+    <text x="93" y="36" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#6EE7B7">agent-glasses</text>
+    <text x="182" y="36" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">2-Step Motion QA</text>
+
+    <g transform="translate(24, 68)" font-family="Consolas, monospace" font-size="13">
+      <rect x="0" y="0" width="500" height="62" rx="8" fill="#0F2436" stroke="#0EA5E9"/>
+      <text x="16" y="24" fill="#38BDF8" font-weight="bold">STEP 1 — One-Shot Contact Sheet</text>
+      <text x="16" y="46" fill="#CBD5E1">peek reel.mp4 --start 2.0 --duration 1.0 --fps 30</text>
+
+      <rect x="0" y="78" width="500" height="62" rx="8" fill="#0D2620" stroke="#10B981"/>
+      <text x="16" y="102" fill="#34D399" font-weight="bold">STEP 2 — Instant Full-Res Zoom (0 extra cmds)</text>
+      <text x="16" y="124" fill="#CBD5E1">read_file(".../frames/f014.jpg")  # 1080x1920</text>
+    </g>
+
+    <text x="24" y="256" font-family="Segoe UI, Inter, sans-serif" font-size="13" fill="#94A3B8">Result:</text>
+    <text x="24" y="280" font-family="Consolas, monospace" font-size="13" fill="#34D399" font-weight="bold">✓ Sees every frame in 1 image + pixel-sharp zoom</text>
+  </g>
+</svg>
